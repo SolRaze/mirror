@@ -1009,3 +1009,58 @@ void sc_mirror_frame_set_content_size(struct sc_size size) {
         }
     });
 }
+
+void sc_mirror_frame_notice(const char *verb, const char *name) {
+    NSString *text = [NSString stringWithFormat:@"%s %s", verb, name];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        static NSTextField *label;
+        static NSView *pill;
+        static NSUInteger shown;
+        NSWindow *window = mirror;
+        if (!window) {
+            return;
+        }
+        NSView *content = window.contentView;
+        // The strip is clear until hovered, so the notice carries its own backing.
+        if (pill.superview != content) {
+            [pill removeFromSuperview];
+            pill = [[NSView alloc] initWithFrame:NSZeroRect];
+            pill.wantsLayer = YES;
+            pill.layer.backgroundColor = gray(0x28).CGColor;
+            pill.layer.cornerRadius = 11;
+            pill.layer.cornerCurve = kCACornerCurveContinuous;
+            pill.translatesAutoresizingMaskIntoConstraints = NO;
+            label = [NSTextField labelWithString:@""];
+            label.font = [NSFont systemFontOfSize:12 weight:NSFontWeightMedium];
+            label.textColor = gray(0xe1);
+            label.lineBreakMode = NSLineBreakByTruncatingMiddle;
+            label.translatesAutoresizingMaskIntoConstraints = NO;
+            [label setContentCompressionResistancePriority:NSLayoutPriorityDefaultLow
+                                            forOrientation:NSLayoutConstraintOrientationHorizontal];
+            [pill addSubview:label];
+            [content addSubview:pill positioned:NSWindowAbove relativeTo:nil];
+            // Clear of the traffic lights and the two buttons at either end.
+            [NSLayoutConstraint activateConstraints:@[
+                [label.leadingAnchor constraintEqualToAnchor:pill.leadingAnchor constant:10],
+                [label.trailingAnchor constraintEqualToAnchor:pill.trailingAnchor constant:-10],
+                [label.centerYAnchor constraintEqualToAnchor:pill.centerYAnchor],
+                [pill.heightAnchor constraintEqualToConstant:22],
+                [pill.centerXAnchor constraintEqualToAnchor:content.centerXAnchor],
+                [pill.centerYAnchor constraintEqualToAnchor:content.topAnchor constant:19],
+                [pill.leadingAnchor constraintGreaterThanOrEqualToAnchor:content.leadingAnchor constant:80],
+                [pill.trailingAnchor constraintLessThanOrEqualToAnchor:content.trailingAnchor constant:-110],
+            ]];
+        }
+        label.stringValue = text;
+        pill.alphaValue = 1;
+        NSUInteger mine = ++shown;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 3 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+            if (mine == shown) {
+                [NSAnimationContext runAnimationGroup:^(NSAnimationContext *context) {
+                    context.duration = 0.4;
+                    pill.animator.alphaValue = 0;
+                }];
+            }
+        });
+    });
+}

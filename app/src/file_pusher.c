@@ -9,7 +9,24 @@
 #include "controller.h"
 #include "util/log.h"
 
+#ifdef HAVE_MIRROR_FRAME
+# include "sys/macos/mirror_frame.h"
+#endif
+
 #define DEFAULT_PUSH_TARGET "/sdcard/Download/"
+
+// A drop otherwise gives no sign it landed: the result goes to a log nobody
+// reads. Shown in the mirror's top strip; a no-op without --mirror-frame.
+static void
+notify(const char *verb, const char *file) {
+#ifdef HAVE_MIRROR_FRAME
+    const char *name = strrchr(file, '/');
+    sc_mirror_frame_notice(verb, name ? name + 1 : file);
+#else
+    (void) verb;
+    (void) file;
+#endif
+}
 
 static void
 sc_file_pusher_request_destroy(struct sc_file_pusher_request *req) {
@@ -162,8 +179,10 @@ run_file_pusher(void *data) {
             bool ok = sc_adb_install(intr, serial, req.file, 0);
             if (ok) {
                 LOGI("%s successfully installed", req.file);
+                notify("Installed", req.file);
             } else {
                 LOGE("Failed to install %s", req.file);
+                notify("Install failed:", req.file);
             }
         } else {
             LOGI("Pushing %s...", req.file);
@@ -171,8 +190,10 @@ run_file_pusher(void *data) {
             if (ok) {
                 LOGI("%s successfully pushed to %s", req.file, push_target);
                 request_scan_file(fp); // any error already logged
+                notify("In Download:", req.file);
             } else {
                 LOGE("Failed to push %s to %s", req.file, push_target);
+                notify("Send failed:", req.file);
             }
         }
 

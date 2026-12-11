@@ -19,4 +19,8 @@ sc_mirror_frame_init(uint16_t sdl_shortcut_mods, const char *serial,
 void
 sc_mirror_frame_set_content_size(struct sc_size size);
 
+// Shows "verb name" in the window's top strip for a few seconds; any thread.
+void
+sc_mirror_frame_notice(const char *verb, const char *name);
+
 #endif
