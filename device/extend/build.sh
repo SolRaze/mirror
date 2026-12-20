@@ -14,9 +14,10 @@ identity=$(security find-identity -v -p codesigning | awk -F'"' '/Apple Developm
 rm -rf $out && mkdir -p $out/classes
 
 app=/Applications/Extend.app
-mkdir -p $app/Contents/MacOS
+mkdir -p $app/Contents/MacOS $app/Contents/Resources
 swiftc -O -import-objc-header mac/CGVirtualDisplay.h mac/extend.swift -o $app/Contents/MacOS/extend
 cp mac/Info.plist $app/Contents/Info.plist
+cp mac/Extend.icns $app/Contents/Resources/
 codesign -f -s "${identity:--}" $app
 
 $JAVA_HOME/bin/javac --release 17 -classpath $jar -d $out/classes android/src/local/sol/extend/Main.java

@@ -8,6 +8,8 @@
 	<string>Extend</string>
 	<key>CFBundleExecutable</key>
 	<string>extend</string>
+	<key>CFBundleIconFile</key>
+	<string>Extend</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

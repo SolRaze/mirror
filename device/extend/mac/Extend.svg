@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#282828"/><stop offset="1" stop-color="#111"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#646464"/><stop offset="1" stop-color="#8c8c8c"/></linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#tile)"/>
+  <g filter="url(#drop)">
+    <path d="M392 620 h110 l14 110 h60 a18 18 0 0 1 0 36 h-258 a18 18 0 0 1 0 -36 h60 z" fill="#333" stroke="#555" stroke-width="6"/>
+    <rect x="196" y="250" width="500" height="380" rx="44" fill="#333" stroke="#555" stroke-width="6"/>
+  </g>
+  <rect x="430" y="440" width="400" height="280" rx="44" fill="url(#metal)" stroke="#b4b4b4" stroke-width="6" filter="url(#drop)"/>
+  <path d="M584 500 v148 l36 -34 l24 54 l30 -13 l-24 -53 h50 z" fill="#333" stroke="#333" stroke-width="12" stroke-linejoin="round"/>
+</svg>
